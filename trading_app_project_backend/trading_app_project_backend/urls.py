@@ -11,7 +11,7 @@ urlpatterns = [
     path('market/', include('market.urls')), 
 
     # You would also include other apps here as you build them, e.g.:
-    # path('auth/', include('users.urls')),
+    path('auth/', include('account.urls')),
     # path('portfolio/', include('portfolio.urls')),
     # path('orders/', include('orders.urls')),
     # path('reports/', include('reports.urls')),

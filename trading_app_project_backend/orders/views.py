@@ -8,7 +8,7 @@ from django.shortcuts import get_object_or_404 # Helper for retrieving objects
 from .serializers import OrderSerializer, TransactionSerializer
 from .models import Transaction # Import the Transaction model
 from portfolio.models import PortfolioHolding # Import PortfolioHolding model
-from market.models import Stock # Import Stock model
+
 from account.models import User # Import your custom User model
 from datetime import datetime # For timestamps
 
@@ -29,7 +29,7 @@ class BaseOrderView(APIView):
 
         try:
             # Get the Stock object from SQLite
-            stock = get_object_or_404(Stock, ticker=ticker)
+            
 
             # Use Django's atomic transaction for consistency across multiple model saves
             with transaction.atomic():
@@ -101,8 +101,6 @@ class BaseOrderView(APIView):
                 
                 return Response({'status': 'success', 'txnID': transaction_obj.transaction_id}, status=status.HTTP_200_OK)
 
-        except Stock.DoesNotExist:
-            return Response({'status': 'failure', 'message': f"Stock with ticker '{ticker}' not found in our database."}, status=status.HTTP_404_NOT_FOUND)
         except ValueError as ve:
             return Response({'status': 'failure', 'message': str(ve)}, status=status.HTTP_400_BAD_REQUEST)
         except Exception as e:

@@ -2,12 +2,12 @@ from django.shortcuts import render
 from rest_framework import status
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from .serializers import UserRegistrationSerializer,UserLoginSerializer,UserProfileSerializer,BlogSerializer
+from .serializers import * 
 from django.contrib.auth import authenticate
 from account.renderers import UserRenderer
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework.permissions import IsAuthenticated
-from .models import Recipe,User
+from .models import User
 # Generate token manually
 def get_tokens_for_user(user):
     refresh = RefreshToken.for_user(user)

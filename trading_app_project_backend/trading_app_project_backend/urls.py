@@ -12,8 +12,6 @@ urlpatterns = [
 
     # You would also include other apps here as you build them, e.g.:
     path('auth/', include('account.urls')),
-    # path('portfolio/', include('portfolio.urls')),
-    # path('orders/', include('orders.urls')),
-    # path('reports/', include('reports.urls')),
-    # path('news/', include('news.urls')),
+    path('api/orders/', include('orders.urls')),   # <--- ADD THIS
+    path('api/portfolio/', include('portfolio.urls')), # <--- ADD THIS
 ]
